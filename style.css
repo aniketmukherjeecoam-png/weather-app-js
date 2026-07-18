@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #08121d, #0d2f56, #145da0, #09142b);      
+    background-size: 400% 400%;      
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Background Glows */
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(0, 255, 255, .12);
+    filter: blur(160px);
+    top: -10%;
+    left: -10%;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: rgba(0, 140, 255, .12);
+    filter: blur(160px);
+    bottom: -10%;
+    right: -10%;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Main Card - Expanded for Laptop Screens */
+.container {
+    position: relative;      
+    z-index: 10;      
+    width: 100%;
+    max-width: 500px; /* Increased to allow elements to fit beautifully */
+    padding: 35px 30px;      
+    border-radius: 25px;      
+    background: rgba(255, 255, 255, .06);      
+    backdrop-filter: blur(25px);      
+    -webkit-backdrop-filter: blur(25px);      
+    border: 1px solid rgba(255, 255, 255, .15);      
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 0 25px rgba(0, 255, 255, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);      
+    box-shadow: 0 20px 40px rgba(0, 255, 255, 0.25), 0 0 50px rgba(0, 180, 255, 0.4);
+}
+
+/* Title */
+h1 {
+    color: #fff;      
+    font-size: 32px;      
+    text-align: center;      
+    margin-bottom: 25px;      
+    font-weight: 700;      
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+/* Search Box Layout Fixes */
+.search-box {
+    display: flex;      
+    gap: 12px;      
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    flex: 1;      
+    height: 50px;      
+    border: none;      
+    outline: none;      
+    border-radius: 14px;      
+    padding: 0 18px;      
+    font-size: 16px;      
+    color: white;      
+    background: rgba(255, 255, 255, .10);      
+    border: 1px solid rgba(255, 255, 255, .15);
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    background: rgba(255, 255, 255, .15);
+    border-color: rgba(0, 255, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.search-box input::placeholder {
+    color: #cbdcff;
+}
+
+.search-box button {
+    padding: 0 24px;      
+    height: 50px;
+    border: none;      
+    border-radius: 14px;      
+    background: linear-gradient(135deg, #00c6ff, #0072ff);      
+    color: white;      
+    font-size: 16px;      
+    font-weight: 600;      
+    cursor: pointer;      
+    transition: 0.3s ease;      
+    box-shadow: 0 4px 15px rgba(0, 170, 255, 0.4);
+}
+
+.search-box button:hover {
+    transform: scale(1.03);      
+    box-shadow: 0 0 20px cyan;
+}
+
+/* Weather Info Display */
+.weather-card {
+    display: block; /* Ensure visibility for testing layout */
+    animation: fade .6s ease;      
+    text-align: center;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }      
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#location {
+    color: #fff;      
+    font-size: 26px;      
+    font-weight: 700;      
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+#icon {
+    width: 110px;      
+    height: auto;
+    margin: 15px auto;      
+    filter: drop-shadow(0 0 25px cyan);      
+    animation: float 3s ease infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }      
+    50% { transform: translateY(-10px); }
+}
+
+#temp {
+    font-size: 64px;      
+    font-weight: 800;      
+    color: white;      
+    text-shadow: 0 0 25px rgba(0, 255, 255, 0.7);      
+    margin: 5px 0 12px 0;
+    line-height: 1;
+}
+
+#condition {
+    color: #d7e7ff;      
+    font-size: 21px;      
+    font-weight: 600;      
+    margin-bottom: 25px;
+}
+
+/* Extra Details Rows */
+.details {
+    display: flex;      
+    flex-direction: column;      
+    gap: 14px;
+}
+
+.details p {
+    display: flex;      
+    justify-content: space-between;      
+    align-items: center;      
+    padding: 14px 20px;      
+    border-radius: 14px;      
+    color: white;      
+    background: rgba(255, 255, 255, .06);      
+    border: 1px solid rgba(255, 255, 255, .08);      
+    font-size: 16px;      
+    transition: 0.3s ease;
+}
+
+.details p:hover {
+    background: rgba(0, 255, 255, .12);      
+    transform: translateX(4px);      
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.details span {
+    font-weight: 700;      
+    color: #fff;
+}
+
+/* Responsive Overrides for Mobile Devices Only */
+@media (max-width: 480px) {
+    .container {
+        width: 95%;      
+        padding: 22px 18px;
+    }
+    h1 { font-size: 26px; }
+    .search-box { flex-direction: column; }
+    .search-box button { width: 100%; }
+    #temp { font-size: 52px; }
+    #location { font-size: 22px; }
+    #icon { width: 95px; }
+}
